@@ -31,7 +31,7 @@ class ClickService : AccessibilityService() {
 
     private fun run(steps: List<Step>, i: Int, wait: Long) {
         val step = steps.getOrNull(i) ?: return
-        handler.postDelayed({ search(steps, i, System.currentTimeMillis() + 10_000) }, wait + step.delayMs)
+        handler.postDelayed({ search(steps, i, System.currentTimeMillis() + 10_000) }, wait + if (i == 0) step.delayMs else step.delayMs.coerceAtLeast(300))
     }
 
     // Cari tombol berdasarkan tulisan; ulangi sampai muncul dan aktif (maks. 10 detik)
